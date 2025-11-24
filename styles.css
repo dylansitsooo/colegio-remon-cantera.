@@ -1,0 +1,333 @@
+/* Paleta de Colores: Rojo y 3 Tonos de Azul */
+:root {
+    --color-rojo: #C62828; /* Rojo Oscuro (Primario para acentos) */
+    --color-azul-oscuro: #0D47A1; /* Azul Muy Oscuro (Fondo, Header) */
+    --color-azul-medio: #1976D2; /* Azul Medio (Botones, Navbar) */
+    --color-azul-claro: #BBDEFB; /* Azul Claro (Fondos secundarios, Hover) */
+    --color-gris-claro: #f4f4f9; /* Fondo de la página */
+    --color-texto-oscuro: #333;
+    --color-texto-claro: #fff;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* ------------------------------------ */
+/* ESTILOS GENERALES          */
+/* ------------------------------------ */
+body {
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-gris-claro);
+    color: var(--color-texto-oscuro);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-azul-oscuro);
+    margin-top: 0;
+}
+
+/* Separador más grueso y con el color de acento */
+.separator {
+    border: none;
+    height: 3px;
+    background-color: var(--color-rojo);
+    margin: 15px 0 25px;
+    width: 80px;
+    margin-left: 0;
+}
+
+/* ------------------------------------ */
+/* HEADER (PARALLAX)       */
+/* ------------------------------------ */
+.hero-header {
+    background-image: url('foto del colegio1.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 60vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-texto-claro);
+    position: relative;
+    background-attachment: fixed; 
+}
+
+/* Overlay para oscurecer la imagen y mejorar la legibilidad del texto */
+.hero-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+
+.header-content {
+    z-index: 2; 
+    padding: 20px;
+}
+
+.hero-header h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    color: var(--color-texto-claro);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.lema {
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--color-rojo);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ------------------------------------ */
+/* NAVEGACIÓN STICKY          */
+/* ------------------------------------ */
+#navbar {
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-azul-oscuro); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+#navbar a {
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    padding: 8px 20px;
+    margin: 0 10px;
+    border-radius: 20px; 
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: 700;
+}
+
+#navbar a:hover {
+    background-color: var(--color-rojo); 
+    color: var(--color-texto-claro);
+}
+
+/* ------------------------------------ */
+/* CARRUSEL - CUADRADO, CENTRADO Y FADE */
+/* ------------------------------------ */
+.carousel-container {
+    /* Centrado y tamaño cuadrado */
+    width: 450px; /* Ancho fijo para el cuadrado */
+    height: 450px; /* Altura igual al ancho para hacerlo cuadrado */
+    margin: 40px auto; /* Centrar horizontalmente y margen superior/inferior */
+    
+    position: relative;
+    overflow: hidden; /* Importante para que las imágenes no se salgan */
+    
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+    background-color: var(--color-texto-oscuro); /* Fondo para el área no cubierta por la imagen (modo 'contain') */
+}
+
+.carousel {
+    /* Ocupa todo el espacio del contenedor */
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel img {
+    /* Posicionamiento para el efecto FADE (se superponen) */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Evitar el recorte (zoom) */
+    object-fit: contain; /* Muestra la imagen completa, añadiendo barras si es necesario */
+    object-position: center; /* Centra la imagen dentro del cuadrado */
+    
+    /* Configuración para el FADE */
+    opacity: 0;
+    transition: opacity 1s ease-in-out; /* Transición de 1 segundo para el desvanecimiento */
+}
+
+.carousel img.active {
+    opacity: 1; /* Mostrar la imagen activa */
+}
+
+/* ------------------------------------ */
+/* CONTENIDO PRINCIPAL (TARJETAS)     */
+/* ------------------------------------ */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Diseño de TARJETAS (Cards) */
+.content-card {
+    background-color: var(--color-texto-claro);
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s;
+}
+
+.content-card:hover {
+    transform: translateY(-5px); 
+}
+
+.section-title {
+    font-size: 2em;
+    color: var(--color-azul-medio);
+}
+
+.section-title span {
+    margin-right: 10px;
+}
+
+/* ------------------------------------ */
+/* MISION Y VISIÓN (GRID)      */
+/* ------------------------------------ */
+.mision-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;
+    margin: 30px 0;
+}
+
+/* Colores de acento sutiles para las tarjetas de Misión y Visión */
+.mission-card {
+    border-top: 5px solid var(--color-azul-medio);
+}
+
+.vision-card {
+    border-top: 5px solid var(--color-rojo);
+}
+
+/* ------------------------------------ */
+/* LISTA DE BACHILLERATOS     */
+/* ------------------------------------ */
+.bachilleratos-list {
+    list-style-type: none; 
+    padding: 0;
+}
+
+.bachilleratos-list li {
+    background-color: var(--color-azul-claro);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-left: 5px solid var(--color-azul-medio);
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.bachilleratos-list li:hover {
+    background-color: #A0C4FF; 
+}
+
+.bachilleratos-list li strong {
+    color: var(--color-azul-oscuro);
+    display: block; 
+    margin-bottom: 5px;
+}
+
+/* ------------------------------------ */
+/* FOOTER Y CONTACTO        */
+/* ------------------------------------ */
+.site-footer {
+    background-color: var(--color-azul-oscuro);
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+.contact-info h3 {
+    color: var(--color-rojo);
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.phone-number {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--color-azul-claro);
+}
+
+.site-footer p {
+    margin-top: 15px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* ------------------------------------ */
+/* BOTÓN VOLVER ARRIBA         */
+/* ------------------------------------ */
+.go-top-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-rojo);
+    color: var(--color-texto-claro);
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 1.5em;
+    text-decoration: none;
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.go-top-btn:hover {
+    background-color: #8c1e1e; 
+}
+
+/* ------------------------------------ */
+/* MEDIA QUERIES (RESPONSIVE)  */
+/* ------------------------------------ */
+@media (max-width: 900px) {
+    .mision-vision-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    /* Reducir el tamaño del carrusel cuadrado en tabletas */
+    .carousel-container {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-header {
+        height: 40vh;
+    }
+    
+    .hero-header h1 {
+        font-size: 2.5em;
+    }
+
+    #navbar {
+        flex-direction: column;
+        padding: 5px 0;
+    }
+    
+    #navbar a {
+        margin: 5px 10px;
+    }
+    
+    /* Adaptar el carrusel a dispositivos móviles */
+    .carousel-container {
+        width: 90%; /* Ocupa el 90% del ancho del viewport */
+        height: 90vw; /* Altura igual al 90% del ancho del viewport para mantenerlo cuadrado */
+        max-height: 300px; /* Altura máxima para evitar que sea muy grande en móviles */
+    }
+}
